@@ -5,6 +5,7 @@ import {MassUpdate} from '../../actions/MassUpdateItems';
 import {Settings} from '../../actions/Settings';
 import {Deserializer} from './deserializeDotNet'
 import gameStats, {nudeStats} from '../../gamevm'
+import {fillers} from '../../sheetFillers'
 
 // minimal boss for each zone, per difficulty
 const sadisticZones = [
@@ -51,6 +52,7 @@ const normalZones = [
 ];
 
 const ImportSaveForm = (props) => {
+    const simple = props.simple;
     const dispatch = useDispatch();
     const optimizerState = useSelector(state => state.optimizer);
     const [disableItems, setDisableItems] = useState(false);
@@ -101,6 +103,45 @@ const ImportSaveForm = (props) => {
         updateHackTab(data, gs)
 
         updateCapStats(data)
+
+        updateWishTab(gs)
+
+        updateSheets(data)
+    }
+
+    // wish tab: EMR3 power and cap plus the wish speed modifier
+    const updateWishTab = (gs) => {
+        const w = {};
+        const set = (k, v) => {
+            if (Number.isFinite(v) && v > 0) w[k] = v;
+        };
+        set('epow', gs.energyPower);
+        set('ecap', gs.capEnergy);
+        set('mpow', gs.magicPower);
+        set('mcap', gs.capMagic);
+        set('rpow', gs.r3Power);
+        set('rcap', gs.r3Cap);
+        set('wishspeed', gs.wishSpeed);
+        dispatch(Settings("wishstats", {...optimizerState.wishstats, ...w}))
+    }
+
+    // exp, boost and cards tabs
+    const updateSheets = (data) => {
+        try {
+            const old = optimizerState.sheetstats || {};
+            const next = {...old};
+            for (const name of ['exp', 'cards']) {
+                const [fill, todo] = fillers[name](data);
+                next[name] = {...(old[name] || {}), ...fill};
+                next[name + 'Todo'] = todo;
+            }
+            const [bfill, btodo] = fillers.boost(data);
+            next.boost = {...(old.boost || {}), ...bfill};
+            next.boostTodo = btodo;
+            dispatch(Settings("sheetstats", next))
+        } catch (err) {
+            console.log('sheet fill failed', err);
+        }
     }
 
     // EMR3 stats without the gear multipliers, used by the hardcap input of the gear tab
@@ -324,9 +365,9 @@ const ImportSaveForm = (props) => {
                     data-place="bottom"
             >Import save from file
             </button>
-            <label>Disable unowned<input type="checkbox" checked={disableItems} onChange={() => {
+            {simple ? null : <label>Disable unowned<input type="checkbox" checked={disableItems} onChange={() => {
                 setDisableItems(!disableItems)
-            }}/></label>
+            }}/></label>}
         </div>
     )
 }

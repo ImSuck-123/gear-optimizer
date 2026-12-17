@@ -9,7 +9,8 @@ const BASE_RESPAWN = 4; // seconds, matches the in-game reading (0.96 s) for the
 
 export function nudeStats(save) {
     // same save with all equipment special bonuses removed: the stats the game gives without gear multipliers
-    const n = JSON.parse(JSON.stringify(save));
+    const clone = o => Array.isArray(o) ? o.map(clone) : (o && typeof o === 'object' ? Object.keys(o).reduce((r, k) => { r[k] = clone(o[k]); return r; }, {}) : o);
+    const n = clone(save);
     const inv = n.inventory || {};
     const strip = it => {
         if (it && typeof it === 'object') {
@@ -99,6 +100,7 @@ export default function gameStats(save) {
     };
     attempt('nguEnergy', () => nguSpeed('Energy', 4));
     attempt('nguMagic', () => nguSpeed('Magic', 5));
+    attempt('wishSpeed', () => cm('WishesController', 'totalWishSpeedBonuses'));
     attempt('capEnergy', () => ch('totalCapEnergy'));
     attempt('capMagic', () => ch('totalCapMagic'));
     attempt('magicPower', () => ch('totalMagicPower'));

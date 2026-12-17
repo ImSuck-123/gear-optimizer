@@ -1,0 +1,29 @@
+[33mcommit dcc9d2de586b94c064eb64a0fd7a143d16d88aac[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: ImSuck-123 <chinjunsi90@gmail.com>
+Date:   Fri Dec 18 01:28:57 2026 +0800
+
+    Stop tracking environment file
+
+[1mdiff --git a/.env b/.env[m
+[1mdeleted file mode 100644[m
+[1mindex 60a2d2a..0000000[m
+[1m--- a/.env[m
+[1m+++ /dev/null[m
+[36m@@ -1,2 +0,0 @@[m
+[31m-REACT_APP_VERSION=$npm_package_version[m
+[31m-REACT_APP_NAME=$npm_package_name[m
+
+[33mcommit 00c542c276ad4034d5474648534f3180b32c439a[m
+Author: ImSuck-123 <chinjunsi90@gmail.com>
+Date:   Fri Dec 18 00:58:13 2026 +0800
+
+    Initial upload
+
+[1mdiff --git a/.env b/.env[m
+[1mnew file mode 100644[m
+[1mindex 0000000..60a2d2a[m
+[1m--- /dev/null[m
+[1m+++ b/.env[m
+[36m@@ -0,0 +1,2 @@[m
+[32m+[m[32mREACT_APP_VERSION=$npm_package_version[m
+[32m+[m[32mREACT_APP_NAME=$npm_package_name[m
