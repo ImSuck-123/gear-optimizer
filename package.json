@@ -1,0 +1,64 @@
+{
+  "homepage": "https://gmiclotte.github.io/gear-optimizer",
+  "name": "gear-optimizer",
+  "version": "0.10.2",
+  "private": true,
+  "dependencies": {
+    "buffer": "^6.0.3",
+    "core-js": "^3.8.0",
+    "gh-pages": "^2.2.0",
+    "python-struct": "^1.1.3",
+    "react": "^16.14.0",
+    "react-cookie-banner": "^4.1.0",
+    "react-dnd": "^14.0.3",
+    "react-dnd-html5-backend": "^14.0.1",
+    "react-dom": "^16.14.0",
+    "react-ga": "^2.7.0",
+    "react-modal": "^3.12.1",
+    "react-redux": "^7.2.2",
+    "react-router-dom": "^5.2.0",
+    "react-scripts": "^3.4.4",
+    "react-select": "^5.8.0",
+    "react-tooltip": "^3.11.6",
+    "redux": "^4.0.5",
+    "redux-saga": "^1.1.3",
+    "worker-loader": "^2.0.0"
+  },
+  "scripts": {
+    "git-info": "echo export default \"{\\\"logMessage\\\": \\\"$(git log -1 --oneline)\\\"}\"  > src/_git_commit.js",
+    "start": "react-app-rewired start",
+    "build": "npm run release-it; npm run git-info; react-app-rewired build",
+    "local": "export NODE_OPTIONS=--openssl-legacy-provider; HOST=localhost; rm -fr build/; react-app-rewired build; mv build gear-optimizer; mkdir build; mv gear-optimizer/ build/; cd build; mv gear-optimizer/index.html .; python -m http.server 8000",
+    "test": "react-app-rewired test --env=jsdom",
+    "eject": "react-scripts eject",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d build",
+    "release-it": "release-it; npm run version",
+    "version": "echo export default \"{$(grep version -m1 package.json)}\"  > src/_version.js",
+    "init": "npm run git-info; npm run version"
+  },
+  "eslintConfig": {
+    "extends": "react-app"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "release-it": {
+    "npm": {
+      "release": false
+    }
+  },
+  "devDependencies": {
+    "react-app-rewired": "^2.1.6",
+    "release-it": "^12.6.3"
+  }
+}
