@@ -163,4 +163,4 @@ function makeVM(ir,tables){
     root:()=>root,
   };
 }
-module.exports=makeVM;
+export default makeVM;

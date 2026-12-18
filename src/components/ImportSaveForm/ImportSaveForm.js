@@ -7,6 +7,9 @@ import {Deserializer} from './deserializeDotNet'
 import gameStats, {nudeStats} from '../../gamevm'
 import {fillers} from '../../sheetFillers'
 
+// bestiary enemy ids per zone; the zone's number in this app is its index + 2
+const zoneEnemies = [[1,2,3,4],[4,5,6,7],[8,9,14,13,11,10,15,16,17],[18,19,20,21,22,25,26,27,28,29,30,31,32,23,24,37],[38,39,40,41,42,43,44,45,46,47],[49,50,51,52,53,54,55,56,57,58],[302],[59,60,61,62,63,64,65,66,66],[303],[67,68,69,70,72,73,74,71],[75,76,78,79,80,81,77,82],[304],[83,84,85,86,89,90,87,88],[91,92,93,94,95,96,97,98,100,100],[305],[101,102,103,104,105,107,106,108],[306,307,308,309,310],[109,110,111,112,113,114,115,116],[117,118,119,120,121,122,123,124,124],[311,312,313,314,315],[125,126,127,128,129,130,131,132,133,134,135,136,137],[316,317,318,319,320,321,322,323,324],[325,326,327,328,329,330,331,332],[333,334,335,336,337],[151,152,153,154,155,156,157,158],[159,160,161,162,163,164,165,166],[338,339,340,341,342],[167,168,169,170,171,172,173,174],[175,176,177,178,179,180,181,182],[183,184,185,186,187,188,189,190],[343,344,345,346,347],[191,197,193,194,195,196,192,198,199,200],[348,349,350,351,352,353,354,355],[356,357,358,359,360,361,362,363],[364,365,366,367,368],[201,202,203,204,205,206,207,208],[209,210,211,212,213,214,215,216],[217,218,219,220,221,222,223,224],[369,370,371,372],[225,226,227,228,229,230,231,232],[233,234,235,236,237,238,239,240],[241,242,243,244,245,246,247,248],[373,374,375,376],[249,250,251,252,253,254,255,256,257,258,259,260,261,262,263,264,265,266,267,268,269],[377],[378]];
+
 // minimal boss for each zone, per difficulty
 const sadisticZones = [
     // TODO: add new zones here
@@ -74,11 +77,14 @@ const ImportSaveForm = (props) => {
 
         let newItemData = {...optimizerState.itemdata};
 
-        let zone = getZone(
-            data.highestBoss,
-            data.highestHardBoss,
-            data.highestSadisticBoss,
-        );
+        let zone = getZoneByKills(data);
+        if (zone === null) {
+            zone = getZone(
+                data.highestBoss,
+                data.highestHardBoss,
+                data.highestSadisticBoss,
+            );
+        }
 
         dispatch(Crement("zone", calculateDiff(optimizerState.zone, zone), 2, 44))
         resetItems(newItemData)
@@ -158,6 +164,21 @@ const ImportSaveForm = (props) => {
         } catch (err) {
             console.log('nude stats failed', err);
         }
+    }
+
+    // highest zone in which at least one enemy (titans included) has been killed
+    const getZoneByKills = (data) => {
+        const enemies = data.bestiary && data.bestiary.enemies;
+        if (!enemies || !enemies.length) {
+            return null;
+        }
+        let highest = 0;
+        zoneEnemies.forEach((ids, idx) => {
+            if (ids.some(id => enemies[id] && Number(enemies[id].kills) > 0)) {
+                highest = idx + 2;
+            }
+        });
+        return highest > 0 ? Math.min(44, highest) : null;
     }
 
     const getZone = (B, eB, sB) => {
