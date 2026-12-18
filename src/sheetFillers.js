@@ -145,7 +145,6 @@ export const fillers = {
         if (g.gps > 0) fill.D17 = g.gps;
         put(fill, 'B5', g.ap);
         put(fill, 'B6', g.pp);
-        put(fill, 'B9', g.yggYieldGear === undefined ? undefined : 1 + g.yggYieldGear);
         put(fill, 'B11', g.respawn);
         put(fill, 'B7', g.nguYgg);
         put(fill, 'B17', g.qpFactor);
